@@ -93,7 +93,6 @@
     <div class="total"><span>Total:</span> <span id="total">$0.00</span></div>
     <p style="font-size:12px;color:#888;margin-top:5px">* Precio incluye preparación y entrega local. Anticipo del 50% para apartar fecha. No olvides guardar o imprimir tu ticket.</p>
     <button class="secundario" onclick="generarTicket()">Generar Ticket / Actualizar</button>
-    <button onclick="enviarWhatsApp()">Enviar por WhatsApp 📲</button>
     <button onclick="window.print()" style="background:#333">Imprimir / Guardar PDF</button>
   </div>
 </div>
@@ -164,8 +163,6 @@ function enviarWhatsApp(){
   let msg=`Hola! Quiero cotizar mi evento:%0A%0ANombre: ${document.getElementById('nombre').value}%0AFecha: ${document.getElementById('fecha').value} ${document.getElementById('hora').value}%0ALugar: ${document.getElementById('lugar').value}%0AInvitados: ${document.getElementById('invitados').value}%0A%0APedido:%0A`;
   for(let id in seleccionados){ let p=paquetes.find(x=>x.id==id); msg+=`- ${p.nombre} x${seleccionados[id]} = $${p.precio*seleccionados[id]}%0A`; }
   msg+=`%0ATOTAL: $${total}%0ANotas: ${document.getElementById('notas').value}`;
-  // CAMBIA ESTE NÚMERO POR EL TUYO
-  window.open(`https://wa.me/522723141906?text=${msg}`, '_blank');
 }
 </script>
 </body>
